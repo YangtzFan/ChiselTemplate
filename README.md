@@ -2,11 +2,21 @@
 
 开箱即用的 Chisel → SystemVerilog 模板工程，无需手动配置环境。
 
-## 环境要求
+## 环境信息
+
+### 环境要求
 
 - [Mill](https://mill-build.org/) 1.0.6+（项目已内置 `.mill-version`，自动锁定版本）
 - [xmake](https://xmake.io/) 2.8+（可选，提供更简洁的构建命令）
 - JDK 11+
+
+### 依赖版本
+
+| 组件 | 版本 |
+|------|------|
+| Scala | 2.13.18 |
+| Chisel | 7.9.0 |
+| Mill | 1.0.6 |
 
 ## Quick Start
 
@@ -42,25 +52,18 @@ object GenerateVerilog extends App {
 }
 ```
 
+### 代码格式化
+
+```bash
+mill chiselTemplate.reformat
+```
+
 ## 使用现代构建工具 XMake
 
 ```bash
 xmake run rtl      # 编译 Chisel → SystemVerilog，输出到 build/rtl/
 xmake run clean    # 清理 build/ 目录
 ```
-
-## 
-
-
-
-
-| 参数 | 含义 |
-|------|------|
-| `--target systemverilog` | 输出格式选 SystemVerilog（而非 Verilog 或 FIRRTL） |
-| `--split-verilog` | 每个模块单独输出一个 `.sv` 文件，而非合并成一个大文件 |
-| `-td build/rtl` | target directory，指定输出目录 |
-
-`ChiselStage` 在内部调用 [firtool](https://circt.llvm.org/)（MLIR/CIRCT 工具链），将 Chisel 生成的 FIRRTL IR 编译为最终的 SystemVerilog 文件。
 
 ## 项目结构
 
@@ -72,18 +75,4 @@ xmake run clean    # 清理 build/ 目录
 └── src/main/scala/
     ├── Top.scala               # 示例顶层模块
     └── GenerateVerilog.scala   # Chisel 编译入口
-```
-
-## 依赖版本
-
-| 组件 | 版本 |
-|------|------|
-| Scala | 2.13.18 |
-| Chisel | 7.9.0 |
-| Mill | 1.0.6 |
-
-## 代码格式化
-
-```bash
-mill chiselTemplate.reformat
 ```
